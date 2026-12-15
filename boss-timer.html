@@ -88,6 +88,42 @@ header{position:sticky;top:0;z-index:50;background:rgba(238,242,247,0.97);backdr
   .mdl{max-width:640px;border-radius:var(--r);margin:auto}
   .ovl{align-items:center}
 }
+.tab.cal{display:none}
+.tab.cal.on{background:rgba(201,168,76,0.15);color:var(--gold2)}
+@media(min-width:1000px){.tab.cal{display:inline-block}}
+body.cal-mode .app{max-width:1500px}
+.cal-wrap{display:flex;gap:18px;padding:12px 16px 0;align-items:flex-start}
+.cal-cfg{width:390px;flex-shrink:0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;position:sticky;top:8px;max-height:calc(100vh - 24px);overflow-y:auto}
+.cal-pvw{flex:1;min-width:0;overflow-x:auto}
+.cal-title{font-size:16px;font-weight:800;color:var(--text)}.cal-sub{font-size:11px;color:var(--t3);margin:2px 0 4px}
+.cal-lb{font-size:11px;font-weight:800;color:var(--t2);margin:14px 0 6px}.cal-lb span{font-weight:500;color:var(--t3)}
+.cal-prow,.cal-frow{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--text);flex-wrap:wrap}
+.cal-prow .finput,.cal-frow .finput{width:auto;padding:6px 8px;font-size:12.5px}
+.cal-nm{flex:1 1 100%;min-width:0}.cal-dt{width:128px!important}
+.cal-x{background:none;border:none;color:var(--t3);cursor:pointer;font-size:13px;padding:2px 4px}
+.cal-add{background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:800;cursor:pointer;padding:5px 2px}
+.cal-gsum{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cal-gchip{color:#fff;border-radius:9px;padding:1px 9px;font-size:11px;font-weight:800}
+.cal-rd{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:9px;background:var(--bg3);margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer}
+.cal-rd.on{background:rgba(13,148,136,.12);outline:1.5px solid #0d9488}.cal-rd small{display:block;font-weight:500;color:var(--t3);font-size:11px;margin-top:2px}
+.cal-sel{padding:3px 4px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:12.5px;font-weight:700}.cal-sel.w{min-width:90px}
+.cal-lrow{display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:8px;background:var(--bg3);margin-bottom:3px;font-size:12.5px;font-weight:700;color:var(--text)}
+.cal-lrow.off .cal-ln{opacity:.45}.cal-ln{flex:1;min-width:0}
+.cal-tg{font-style:normal;font-size:10px;color:var(--gold2);background:var(--gold-bg);border-radius:4px;padding:1px 5px;white-space:nowrap}.cal-tg.warn{color:var(--amber);background:var(--amber-bg)}.cal-tg.ev{color:var(--blue);background:var(--blue-bg)}
+.cal-ob{display:flex;gap:2px}.cal-ob button{width:22px;height:20px;border-radius:4px;border:1px solid var(--border2);background:var(--bg2);color:var(--t2);font-size:9px;cursor:pointer}.cal-ob button:disabled{opacity:.25;cursor:default}
+.cal-none{font-size:12px;color:var(--t3);padding:6px 2px}
+.cal-warn{background:var(--amber-bg);color:var(--amber);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;margin-bottom:6px}
+.cal-empty{background:var(--bg2);border:1px dashed var(--border2);border-radius:var(--r);padding:60px 20px;text-align:center;color:var(--t3);font-size:14px}
+#cal-pv{width:max-content;min-width:860px}
+.cal-ovl{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.cal-gmb{background:var(--bg2);border-radius:16px;padding:20px 22px;width:100%;max-width:980px;max-height:calc(100vh - 40px);overflow-y:auto}
+.cal-gt{font-size:17px;font-weight:800;color:var(--text)}
+.cal-gcols{display:flex;gap:20px;align-items:flex-start;margin-top:10px}.cal-gcol{background:var(--bg);border-radius:12px;padding:14px}
+.cal-grow{display:flex;align-items:center;gap:6px;margin-bottom:7px}.cal-grow input[type=color]{width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer}
+.cal-grow .finput{padding:6px 8px;font-size:13px}
+.cal-mt{display:flex;gap:6px;margin-bottom:10px}.cal-mt button{padding:6px 14px;border-radius:15px;border:none;font-size:12.5px;font-weight:800;background:var(--bg3);color:var(--t2);cursor:pointer}.cal-mt button.on{background:#1f3a5f;color:#fff}
+.cal-hint{font-size:11.5px;color:var(--t3);margin-bottom:8px}
+.cal-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal-mc{background:var(--bg2);border:1px solid var(--border);border-radius:5px;font-size:10.5px;font-weight:800;padding:2px 4px;display:flex;justify-content:space-between;color:var(--text)}.cal-mc i{font-style:normal;color:#fff;border-radius:6px;padding:0 5px;font-size:9.5px}
 .empty{text-align:center;padding:40px 16px;color:var(--t3);font-size:14px;line-height:1.8}
 .day-section{padding:10px 16px 0}
 .day-hdr{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
@@ -378,6 +414,7 @@ input[type="date"]{color-scheme:dark}
     <button class="tab today" onclick="setTab('today',this)">오늘 리젠</button>
     <button class="tab tmrw"  onclick="setTab('tmrw',this)">내일 리젠</button>
     <button class="tab sched" onclick="setTab('sched',this)">📋 일정표</button>
+    <button class="tab cal" onclick="setTab('cal',this)">📅 달력</button>
   </div>
 </header>
 <div class="maint-wrap">
@@ -431,6 +468,7 @@ input[type="date"]{color-scheme:dark}
 <div id="sched-view" style="display:none">
   <div class="sched-wrap" id="sched-wrap"></div>
 </div>
+<div id="cal-view" style="display:none"></div>
 </div>
 <div class="fab-group" id="fab-group">
   <div class="fab-menu" id="fab-menu" style="display:none">
@@ -1185,11 +1223,15 @@ function getSorted(){
 function render(){
   const isDayTab=(curTab==='today'||curTab==='tmrw');
   const isSchedTab=(curTab==='sched');
-  document.getElementById('main-sec').style.display=(!isDayTab&&!isSchedTab)?'block':'none';
+  const isCalTab=(curTab==='cal');
+  document.body.classList.toggle('cal-mode',isCalTab);
+  document.getElementById('cal-view').style.display=isCalTab?'block':'none';
+  document.getElementById('main-sec').style.display=(!isDayTab&&!isSchedTab&&!isCalTab)?'block':'none';
   document.getElementById('day-view').style.display=isDayTab?'block':'none';
   document.getElementById('sched-view').style.display=isSchedTab?'block':'none';
   if(isDayTab){buildDayView(curTab==='today');}
   else if(isSchedTab){buildSchedView();}
+  else if(isCalTab){buildCalView();}
   else{
     const arr=getSorted();
     document.getElementById('blist').innerHTML=arr.length?arr.map(buildCard).join(''):`<div class="empty">${curTab!=='all'?'해당 상태의 보스가 없습니다.':'보스가 없습니다.<br>+ 버튼으로 추가해 주세요.'}</div>`;
@@ -1212,6 +1254,7 @@ function tick(){
   document.getElementById('clk-date').textContent=`${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')} (${['일','월','화','수','목','금','토'][n.getDay()]})`;
   if(curTab==='today'||curTab==='tmrw'){buildDayView(curTab==='today');updateStats();return;}
   if(curTab==='sched'){buildSchedView();updateStats();return;}
+  if(curTab==='cal'){updateStats();return;}
   let rerender=false;
   bosses.forEach(boss=>{
     const rr=regRemain(boss);
@@ -2263,6 +2306,311 @@ function renderShotResult(panel){
       <button id="shot-dl-btn" class="shot-close" style="flex:1;background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:700" onclick="downloadShotImage()">📥 이미지 저장</button>
       <button class="shot-close" style="flex:1" onclick="_resetShotState();document.getElementById('shot-panel').classList.remove('show')">닫기</button>
     </div>`;
+}
+
+// ═══════════════════════════════
+//  달력 탭 (PC 전용): 기간별 보스·이벤트 예상 일정 + 룻 결사
+// ═══════════════════════════════
+const _CAL_KEY='calCfg';
+const _CAL_PAL=['#7b4bb7','#c26a00','#0f8f7e','#2b6cb0','#8a5a9e','#6b7c93'];
+const _CAL_GPAL=['#4f46e5','#0f8f7e','#a86a0a','#2b6cb0','#6b7c93','#8a5a9e','#b4572a'];
+const _CAL_MAXDAYS=93;
+let _calCfg=null,_calSig='';
+function _calDefault(){return{seasons:[],evPeriods:[],mode:'B',killH:'21',killM:'00',bossOrder:[],bossOff:[],evOrder:[],evOff:[],guilds:[],lootMode:'cycle',cycle:{start:'',days:3,first:''},ranges:[],singles:[],excs:[]};}
+function _calLoad(){
+  if(_calCfg)return _calCfg;
+  let c=null;try{c=JSON.parse(localStorage.getItem(_CAL_KEY)||'null');}catch(e){}
+  _calCfg=Object.assign(_calDefault(),c||{});
+  _calCfg.cycle=Object.assign({start:'',days:3,first:''},_calCfg.cycle||{});
+  return _calCfg;
+}
+function _calSave(){try{localStorage.setItem(_CAL_KEY,JSON.stringify(_calCfg));}catch(e){}}
+const _ce=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const _cd=s=>{if(!s)return null;const p=String(s).slice(0,10).split('-').map(Number);if(p.length<3||p.some(isNaN))return null;return new Date(p[0],p[1]-1,p[2]);};
+const _cs=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const _cDays=(a,b)=>Math.round((b-a)/86400000);
+const _cmd=d=>(d.getMonth()+1)+'/'+d.getDate();
+
+function _calBossList(c){
+  const arr=bosses.filter(b=>b.bossType!=='fixed');
+  const idx=b=>{const i=c.bossOrder.indexOf(b.id);return i<0?1e6+arr.indexOf(b):i;};
+  return arr.slice().sort((a,b)=>idx(a)-idx(b)).map(b=>{const k=getK(b.id);return{b,noRec:!k.lastKill&&!k.awkActive};});
+}
+function _calEventList(c){
+  const idx=e=>{const i=c.evOrder.indexOf(e.id);return i<0?1e6+events.indexOf(e):i;};
+  return events.slice().sort((a,b)=>idx(a)-idx(b));
+}
+function _calEvDesc(e){
+  if(e.evType==='period')return '기간';
+  if(e.evType==='once')return '1회';
+  if(e.evType==='monthly')return '매월 '+(e.monthDays||[]).join('·')+'일';
+  if(e.evType==='fixed')return '고정';
+  const ds=e.days||[];return ds.includes(7)?'매일':'매주 '+ds.map(d=>DAY_KR[d]).join('·');
+}
+function _calRange(c){
+  const ds=[];
+  [...c.seasons,...c.evPeriods].forEach(p=>{const s=_cd(p.s),e=_cd(p.e);if(s&&e&&e>=s)ds.push(s.getTime(),e.getTime());});
+  if(!ds.length)return null;
+  return{from:new Date(Math.min(...ds)),to:new Date(Math.max(...ds))};
+}
+function _calGuildById(c,id){return c.guilds.find(g=>g.id===id)||null;}
+function _calGuildOf(c,d){
+  if(!c.guilds.length)return null;
+  const ds=_cs(d);
+  const ex=c.excs.find(x=>x.d===ds);
+  if(ex){const g=_calGuildById(c,ex.g);if(g)return g;}
+  if(c.lootMode==='cycle'){
+    const cy=c.cycle,st=_cd(cy.start);if(!st)return null;
+    const n=Math.max(1,+cy.days||1),len=c.guilds.length;
+    let off=c.guilds.findIndex(g=>g.id===cy.first);if(off<0)off=0;
+    const k=Math.floor(_cDays(st,d)/n)+off;
+    return c.guilds[((k%len)+len)%len];
+  }
+  if(c.lootMode==='range'){const r=c.ranges.find(r=>r.s&&r.e&&ds>=r.s&&ds<=r.e);return r?_calGuildById(c,r.g):null;}
+  const s=c.singles.find(x=>x.d===ds);return s?_calGuildById(c,s.g):null;
+}
+// 처치 시뮬레이션: 현재 처치 기록 기준
+function _calSim(c,from,to){
+  const now=Date.now(),H=3600000,startMs=from.getTime(),endMs=to.getTime()+86400000;
+  const days={};
+  const put=(ms,it)=>{const k=_cs(new Date(ms));(days[k]=days[k]||[]).push(it);};
+  const kill=base=>{
+    base=Math.max(base,now);
+    if(c.mode==='A')return base;
+    const d=new Date(base);d.setHours(+c.killH||0,+c.killM||0,0,0);
+    return d.getTime()>=base?d.getTime():d.getTime()+86400000;
+  };
+  _calBossList(c).filter(x=>!c.bossOff.includes(x.b.id)).forEach((x,bi)=>{
+    const b=x.b;if(x.noRec)return;
+    const k=getK(b.id);let cnt=k.cnt||0,g=0,t;
+    if(k.awkActive){
+      const kt=kill(now);
+      if(kt>=startMs&&kt<endMs)put(kt,{n:b.awkName||b.name,bi,k:1});
+      cnt=0;t=kt+b.hours*H;
+    }else t=k.lastKill+b.hours*H;
+    while(t<endMs&&g++<400){
+      const kt=kill(t);if(kt>=endMs)break;
+      cnt++;
+      if(kt>=startMs)put(kt,{n:b.name,bi,k:0});
+      if(b.awkEnable&&b.awkN&&cnt>=b.awkN){if(kt>=startMs)put(kt,{n:b.awkName||('각성 '+b.name),bi,k:1});cnt=0;}
+      t=kt+b.hours*H;
+    }
+  });
+  return days;
+}
+function _calWarnings(c,rg){
+  const w=[];
+  const xp=c.evPeriods.map((p,i)=>({i,s:_cd(p.s),e:_cd(p.e)})).filter(p=>p.s&&p.e);
+  c.seasons.concat(c.evPeriods).forEach(p=>{const s=_cd(p.s),e=_cd(p.e);if(s&&e&&e<s)w.push('종료일이 시작일보다 빠른 기간이 있습니다. 해당 기간은 무시됩니다.');});
+  for(let a=0;a<xp.length;a++)for(let b=a+1;b<xp.length;b++){if(xp[a].s<=xp[b].e&&xp[b].s<=xp[a].e){w.push('이벤트 기간끼리 날짜가 겹칩니다. 겹치는 날짜는 먼저 입력한 기간으로 묶입니다.');a=99;break;}}
+  if(rg&&_cDays(rg.from,rg.to)+1>_CAL_MAXDAYS)w.push('기간이 너무 깁니다 (최대 '+_CAL_MAXDAYS+'일). 기간을 줄여 주세요.');
+  else if(rg&&_cDays(new Date(),rg.to)>45)w.push('먼 날짜일수록 실제 처치 시각과 어긋날 수 있습니다.');
+  const noRec=_calBossList(c).filter(x=>x.noRec&&!c.bossOff.includes(x.b.id)).map(x=>x.b.name);
+  if(noRec.length)w.push('처치 기록이 없어 제외된 보스: '+noRec.join(', '));
+  return w;
+}
+function _calImageHtml(c,rg){
+  const TH={bg:'#eef2f8',hd:'#1f3a5f',memo:'#dde6f3',cell:'#ffffff',cb:'1px solid #d3dbe8',tx:'#1b2433',dn:'#6a7a93',sun:'#c0392b',sat:'#2b6cb0',sunb:'1.5px solid #e29a92',satb:'1.5px solid #8db5e6',kbg:'#ffefb8',ktx:'#6b4300',ebg:'#dcebfb',etx:'#0b5cad',ft:'#6a7a93'};
+  const from=rg.from,to=rg.to,today=_cs(new Date());
+  const days=_calSim(c,from,to);
+  const evsOn=_calEventList(c).filter(e=>!c.evOff.includes(e.id));
+  const perEv=evsOn.filter(e=>e.evType==='period').map(e=>{const a=new Date(e.pstart),b=new Date(e.pend);return{n:e.name,s:new Date(a.getFullYear(),a.getMonth(),a.getDate()),e:new Date(b.getFullYear(),b.getMonth(),b.getDate())};});
+  const names=[...new Set(c.evPeriods.filter(p=>_cd(p.s)&&_cd(p.e)).map(p=>p.name||'기간'))];
+  const col=nm=>_CAL_PAL[names.indexOf(nm)%_CAL_PAL.length];
+  const xp=c.evPeriods.map(p=>({s:_cd(p.s),e:_cd(p.e),nm:p.name||'기간'})).filter(p=>p.s&&p.e&&p.e>=p.s);
+  const xIdx=d=>xp.findIndex(p=>d>=p.s&&d<=p.e);
+  const usedG=new Set();
+  const dow=['일','월','화','수','목','금','토'];
+  const modeTxt=c.mode==='A'?'젠 시간에 바로 처치 기준':'정해진 시각에 처치 기준';
+  let h=`<div id="cal-img" style="width:860px;background:${TH.bg};border-radius:14px;overflow:hidden;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:${TH.tx}">`;
+  h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:${TH.hd};color:#fff;font-weight:800;font-size:16px"><span>결사 보스 달력</span><span style="color:#ffd978">${_cmd(from)} ~ ${_cmd(to)}</span></div>`;
+  h+=`<div style="margin:12px 14px 4px;border-radius:9px;padding:9px 14px;background:${TH.memo};color:${TH.hd};font-weight:800;font-size:15px">${modeTxt} · 예상 일정</div>`;
+  const cell=(d,m)=>{
+    const ok=d.getMonth()===m&&d>=from&&d<=to;
+    if(!ok)return `<div style="min-height:82px"></div>`;
+    const wd=d.getDay(),ds=_cs(d);
+    const items=(days[ds]||[]).slice().sort((a,b)=>a.bi-b.bi||a.k-b.k);
+    const evs=evsOn.filter(e=>e.evType!=='period'&&getEventsForDate(d).some(x=>x.id===e.id));
+    const g=_calGuildOf(c,d);if(g)usedG.add(g.id);
+    const num=ds===today?`<span style="background:${TH.hd};color:#fff;border-radius:10px;padding:0 7px">${d.getDate()}</span>`:d.getDate();
+    const chip=g?`<span style="background:${g.color};color:#fff;border-radius:9px;padding:0 7px;font-size:10px;font-weight:800;line-height:15px;display:inline-block">${_ce(g.abbr||g.name)}</span>`:'';
+    return `<div style="min-height:82px;box-sizing:border-box;border-radius:7px;padding:4px 6px;background:${TH.cell};border:${wd===0?TH.sunb:wd===6?TH.satb:TH.cb}"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin-bottom:2px;color:${wd===0?TH.sun:wd===6?TH.sat:TH.dn}"><span>${num}</span>${chip}</div>`
+      +items.map(x=>x.k?`<div style="font-size:11px;font-weight:700;line-height:1.42;background:${TH.kbg};color:${TH.ktx};border-radius:4px;padding:0 4px;margin:.5px 0;white-space:nowrap">⚡${_ce(x.n)}</div>`
+        :`<div style="font-size:11px;font-weight:700;line-height:1.42;display:flex;align-items:center;gap:5px;white-space:nowrap"><span style="width:5px;height:5px;border-radius:50%;background:#51627f;flex-shrink:0;display:inline-block"></span>${_ce(x.n)}</div>`).join('')
+      +evs.map(e=>`<div style="font-size:11px;font-weight:700;line-height:1.42;background:${TH.ebg};color:${TH.etx};border-radius:4px;padding:0 4px;margin:.5px 0;white-space:nowrap">${_ce(e.name)}</div>`).join('')+`</div>`;
+  };
+  let y=from.getFullYear(),m=from.getMonth();
+  while(y<to.getFullYear()||(y===to.getFullYear()&&m<=to.getMonth())){
+    const first=new Date(y,m,1),last=new Date(y,m+1,0);
+    h+=`<div style="font-size:17px;font-weight:900;margin:10px 16px 6px;color:${TH.tx}">${y}년 ${m+1}월</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 14px 14px">`;
+    dow.forEach((w,i)=>{h+=`<div style="font-size:12px;font-weight:800;text-align:center;padding:3px;color:${i===0?TH.sun:i===6?TH.sat:TH.dn}">${w}</div>`;});
+    const st=new Date(y,m,1-first.getDay());
+    const weeks=Math.ceil((first.getDay()+last.getDate())/7);
+    for(let wk=0;wk<weeks;wk++){
+      const ds=[...Array(7)].map((_,i)=>new Date(st.getFullYear(),st.getMonth(),st.getDate()+wk*7+i));
+      const inR=d=>d.getMonth()===m&&d>=from&&d<=to;
+      if(!ds.some(inR))continue;
+      perEv.forEach(pe=>{
+        const cs=ds.map((d,i)=>inR(d)&&d>=pe.s&&d<=pe.e?i:-1).filter(i=>i>=0);
+        if(!cs.length)return;
+        h+=`<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px"><div style="grid-column:${cs[0]+1} / ${cs[cs.length-1]+2};background:${TH.ebg};color:${TH.etx};border-radius:6px;font-size:11px;font-weight:800;padding:3px 9px;margin:1px 0">${_ce(pe.n)} · ${_cmd(pe.s)}~${_cmd(pe.e)}</div></div>`;
+      });
+      let i=0;
+      while(i<7){
+        const d=ds[i],xi=inR(d)?xIdx(d):-1;
+        if(xi<0){h+=cell(d,m);i++;continue;}
+        let j=i;while(j+1<7&&inR(ds[j+1])&&xIdx(ds[j+1])===xi)j++;
+        const n=j-i+1,p=xp[xi],cl=col(p.nm);
+        const cont=ds[i]>p.s,more=ds[j]<p.e;
+        h+=`<div style="grid-column:${i+1} / ${j+2};display:grid;grid-template-columns:repeat(${n},1fr);gap:4px;border:2px solid ${cl};border-radius:11px;padding:4px;background:${cl}14;${cont?'border-left-style:dashed;':''}${more?'border-right-style:dashed;':''}"><div style="grid-column:1/-1;font-size:11px;font-weight:900;color:${cl}"><span style="background:${cl};color:#fff;border-radius:5px;padding:1px 8px;margin-right:6px">${_ce(p.nm)}</span>${n>1||!cont?_cmd(p.s)+'~'+_cmd(p.e):''}</div>${ds.slice(i,j+1).map(d2=>cell(d2,m)).join('')}</div>`;
+        i=j+1;
+      }
+    }
+    h+=`</div>`;
+    m++;if(m>11){m=0;y++;}
+  }
+  const legend=c.guilds.filter(g=>usedG.has(g.id));
+  h+=`<div style="font-size:11px;text-align:center;padding:0 0 12px;color:${TH.ft}">`;
+  if(legend.length)h+=`<div style="margin-bottom:6px;display:flex;gap:8px;justify-content:center;align-items:center"><b>룻 결사</b>${legend.map(g=>`<span style="background:${g.color};color:#fff;border-radius:9px;padding:1px 9px;font-weight:800;font-size:10.5px">${_ce(g.name)}</span>`).join('')}</div>`;
+  h+=`⚡ 각성 보스 · 처치 횟수 기준 예상이며 실제 처치 시각에 따라 달라질 수 있습니다</div></div>`;
+  return h;
+}
+function _calPreview(){
+  const c=_calLoad(),pv=document.getElementById('cal-pv'),wn=document.getElementById('cal-warn');
+  if(!pv)return;
+  const rg=_calRange(c);
+  if(wn)wn.innerHTML=_calWarnings(c,rg).map(t=>`<div class="cal-warn">${_ce(t)}</div>`).join('');
+  if(!rg){pv.innerHTML='<div class="cal-empty">왼쪽에서 시즌 기간이나 이벤트 기간을 추가하면 달력이 여기에 표시됩니다.</div>';return;}
+  if(_cDays(rg.from,rg.to)+1>_CAL_MAXDAYS){pv.innerHTML='<div class="cal-empty">기간이 너무 깁니다. 기간을 줄여 주세요.</div>';return;}
+  try{pv.innerHTML=_calImageHtml(c,rg);}catch(e){pv.innerHTML='<div class="cal-empty">달력을 만드는 중 오류가 발생했습니다.</div>';console.error(e);}
+}
+// ── 설정 패널 ──
+function _calRenderCfg(){
+  const c=_calLoad(),el=document.getElementById('cal-cfg');if(!el)return;
+  const prow=(kind,p,i)=>`<div class="cal-prow"><input class="finput cal-nm" type="text" placeholder="${kind==='s'?'시즌 이름 (예: n차 시즌)':'이름 (예: 이전 기간)'}" value="${_ce(p.name)}" oninput="_calSetP('${kind}',${i},'name',this.value)"><input class="finput cal-dt" type="date" value="${_ce(p.s)}" onchange="_calSetP('${kind}',${i},'s',this.value)"><span>~</span><input class="finput cal-dt" type="date" value="${_ce(p.e)}" onchange="_calSetP('${kind}',${i},'e',this.value)"><button class="cal-x" onclick="_calDelP('${kind}',${i})">✕</button></div>`;
+  const opt=(n,v)=>Array.from({length:n},(_,i)=>{const t=String(i).padStart(2,'0');return`<option value="${t}"${t===v?' selected':''}>${t}</option>`;}).join('');
+  const bl=_calBossList(c),el2=_calEventList(c);
+  const row=(kind,id,name,tag,on,dis,upOk,dnOk)=>`<div class="cal-lrow${on?'':' off'}"><input type="checkbox" ${on?'checked':''} ${dis?'disabled':''} onchange="_calToggle('${kind}','${id}',this.checked)"><span class="cal-ln">${_ce(name)}</span>${tag}<span class="cal-ob"><button ${upOk?'':'disabled'} onclick="_calMove('${kind}','${id}',-1)">▲</button><button ${dnOk?'':'disabled'} onclick="_calMove('${kind}','${id}',1)">▼</button></span></div>`;
+  const gsum=c.guilds.length?c.guilds.map(g=>`<span class="cal-gchip" style="background:${g.color}">${_ce(g.abbr||g.name)}</span>`).join(''):'<span style="color:var(--t3);font-size:12px">등록된 결사 없음 (룻 결사 표시 안 함)</span>';
+  el.innerHTML=`<div class="cal-title">보스 달력 만들기</div><div class="cal-sub">PC 전용 · 기간 안에 뜰 보스를 날짜별 목록으로 표시</div>
+  <div class="cal-lb">시즌 기간 <span>(달력 범위가 됩니다 · 달력에는 표시 없음)</span></div>
+  ${c.seasons.map((p,i)=>prow('s',p,i)).join('')}<button class="cal-add" onclick="_calAddP('s')">＋ 시즌 기간 추가</button>
+  <div class="cal-lb">이벤트 기간 <span>(이름을 정하면 달력에 테두리로 묶어 그 이름으로 표시)</span></div>
+  ${c.evPeriods.map((p,i)=>prow('e',p,i)).join('')}<button class="cal-add" onclick="_calAddP('e')">＋ 이벤트 기간 추가</button>
+  <div class="cal-lb">룻 결사 <span>(여러 결사가 일정을 나눠 가질 때)</span></div>
+  <div class="cal-gsum">${gsum}<button class="cal-add" style="margin:0 0 0 auto" onclick="_calOpenGuilds()">결사·룻 설정 ▸</button></div>
+  <div class="cal-lb">나열 기준</div>
+  <label class="cal-rd${c.mode==='A'?' on':''}"><input type="radio" name="calmode" ${c.mode==='A'?'checked':''} onchange="_calSetMode('A')"><div>젠 시간에 바로 처치<small>뜨는 즉시 잡는다고 가정 (가장 빠른 날짜)</small></div></label>
+  <label class="cal-rd${c.mode==='B'?' on':''}"><input type="radio" name="calmode" ${c.mode==='B'?'checked':''} onchange="_calSetMode('B')"><div>정해진 시각에 처치 <select class="cal-sel" id="cal-kh" onchange="_calSetKill()">${opt(24,c.killH)}</select>:<select class="cal-sel" id="cal-km" onchange="_calSetKill()">${opt(60,c.killM)}</select><small>전체 보스 공통 · 그 시각 이후에 뜨면 다음 날 처치로 계산</small></div></label>
+  <div class="cal-lb">보스 목록 <span>(고정 시간 보스 제외 · 체크 해제 시 제외)</span></div>
+  ${bl.map((x,i)=>row('boss',x.b.id,x.b.name,x.noRec?'<em class="cal-tg warn">기록 없음</em>':(x.b.awkEnable?`<em class="cal-tg">${x.b.awkN}회마다 각성</em>`:''),!c.bossOff.includes(x.b.id)&&!x.noRec,x.noRec,i>0,i<bl.length-1)).join('')||'<div class="cal-none">보스가 없습니다</div>'}
+  <div class="cal-lb">이벤트 목록 <span>(등록된 이벤트 · 체크한 것만 표시)</span></div>
+  ${el2.map((e,i)=>row('ev',e.id,e.name,`<em class="cal-tg ev">${_ce(_calEvDesc(e))}</em>`,!c.evOff.includes(e.id),false,i>0,i<el2.length-1)).join('')||'<div class="cal-none">등록된 이벤트가 없습니다</div>'}
+  <button class="shot-generate-btn" id="cal-dl-btn" style="margin-top:16px" onclick="_calDownload()">📥 이미지 저장</button>`;
+}
+function _calAddP(kind){
+  const c=_calLoad(),t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()+6);
+  (kind==='s'?c.seasons:c.evPeriods).push({name:'',s:_cs(t),e:_cs(e)});
+  _calSave();_calRenderCfg();_calPreview();
+}
+function _calSetP(kind,i,f,v){const c=_calLoad(),p=(kind==='s'?c.seasons:c.evPeriods)[i];if(!p)return;p[f]=v;_calSave();_calPreview();}
+function _calDelP(kind,i){const c=_calLoad();(kind==='s'?c.seasons:c.evPeriods).splice(i,1);_calSave();_calRenderCfg();_calPreview();}
+function _calSetMode(m){_calLoad().mode=m;_calSave();_calRenderCfg();_calPreview();}
+function _calSetKill(){const c=_calLoad();c.killH=document.getElementById('cal-kh').value;c.killM=document.getElementById('cal-km').value;_calSave();_calPreview();}
+function _calRealId(kind,id){const l=kind==='boss'?bosses:events;const x=l.find(o=>String(o.id)===String(id));return x?x.id:id;}
+function _calToggle(kind,id,on){
+  id=_calRealId(kind,id);
+  const c=_calLoad(),k=kind==='boss'?'bossOff':'evOff',a=c[k],i=a.indexOf(id);
+  if(on&&i>=0)a.splice(i,1);if(!on&&i<0)a.push(id);
+  _calSave();_calRenderCfg();_calPreview();
+}
+function _calMove(kind,id,dir){
+  id=_calRealId(kind,id);
+  const c=_calLoad(),ok=kind==='boss'?'bossOrder':'evOrder';
+  const ids=(kind==='boss'?_calBossList(c).map(x=>x.b.id):_calEventList(c).map(e=>e.id));
+  const i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;
+  [ids[i],ids[j]]=[ids[j],ids[i]];c[ok]=ids;
+  _calSave();_calRenderCfg();_calPreview();
+}
+// ── 결사·룻 설정 ──
+function _calOpenGuilds(){
+  document.getElementById('cal-gm')?.remove();
+  const o=document.createElement('div');o.id='cal-gm';o.className='cal-ovl';
+  o.addEventListener('click',e=>{if(e.target===o)_calCloseGuilds();});
+  document.body.appendChild(o);_calRenderGuilds();
+}
+function _calCloseGuilds(){document.getElementById('cal-gm')?.remove();_calRenderCfg();_calPreview();}
+function _calRenderGuilds(){
+  const o=document.getElementById('cal-gm');if(!o)return;
+  const c=_calLoad();
+  const gsel=(cur,fn)=>`<select class="cal-sel w" onchange="${fn}">${c.guilds.length?'':'<option value="">결사 없음</option>'}${c.guilds.map(g=>`<option value="${g.id}"${g.id===cur?' selected':''}>${_ce(g.name||'(이름 없음)')}</option>`).join('')}</select>`;
+  const grows=c.guilds.map((g,i)=>`<div class="cal-grow"><input type="color" value="${g.color}" onchange="_calGSet('${g.id}','color',this.value)"><input class="finput" style="flex:1" type="text" placeholder="결사 이름" value="${_ce(g.name)}" oninput="_calGName('${g.id}',this.value)"><input class="finput" style="width:64px" id="cal-ab-${g.id}" type="text" placeholder="약칭" value="${_ce(g.abbr)}" oninput="_calGSet('${g.id}','abbr',this.value,1)"><span class="cal-ob"><button ${i>0?'':'disabled'} onclick="_calGMove('${g.id}',-1)">▲</button><button ${i<c.guilds.length-1?'':'disabled'} onclick="_calGMove('${g.id}',1)">▼</button></span><button class="cal-x" onclick="_calGDel('${g.id}')">✕</button></div>`).join('');
+  const lm=c.lootMode;
+  let body='';
+  if(lm==='cycle'){
+    body=`<div class="cal-hint">순서는 왼쪽 결사 목록의 순서를 따릅니다 (▲▼로 변경)</div><div class="cal-frow">시작일 <input class="finput cal-dt" type="date" value="${_ce(c.cycle.start)}" onchange="_calCy('start',this.value)"> 시작 결사 ${gsel(c.cycle.first,"_calCy('first',this.value)")} <input class="finput" style="width:56px" type="number" min="1" value="${c.cycle.days}" onchange="_calCy('days',this.value)">일마다</div>`;
+  }else if(lm==='range'){
+    body=c.ranges.map((r,i)=>`<div class="cal-frow"><input class="finput cal-dt" type="date" value="${_ce(r.s)}" onchange="_calRg(${i},'s',this.value)">~<input class="finput cal-dt" type="date" value="${_ce(r.e)}" onchange="_calRg(${i},'e',this.value)">→ ${gsel(r.g,`_calRg(${i},'g',this.value)`)}<button class="cal-x" onclick="_calRgDel(${i})">✕</button></div>`).join('')+`<button class="cal-add" onclick="_calRgAdd()">＋ 기간 추가</button>`;
+  }else{
+    body=c.singles.map((r,i)=>`<div class="cal-frow"><input class="finput cal-dt" type="date" value="${_ce(r.d)}" onchange="_calSg(${i},'d',this.value)">→ ${gsel(r.g,`_calSg(${i},'g',this.value)`)}<button class="cal-x" onclick="_calSgDel(${i})">✕</button></div>`).join('')+`<button class="cal-add" onclick="_calSgAdd()">＋ 날짜 추가</button>`;
+  }
+  const exr=c.excs.map((r,i)=>`<div class="cal-frow"><input class="finput cal-dt" type="date" value="${_ce(r.d)}" onchange="_calEx(${i},'d',this.value)">→ ${gsel(r.g,`_calEx(${i},'g',this.value)`)}<button class="cal-x" onclick="_calExDel(${i})">✕</button></div>`).join('');
+  // 미리보기 14일
+  const rg=_calRange(c),pst=_cd(c.cycle.start)||(rg?rg.from:new Date());
+  const mini=Array.from({length:14},(_,i)=>{const d=new Date(pst.getFullYear(),pst.getMonth(),pst.getDate()+i),g=_calGuildOf(c,d);return`<div class="cal-mc"><span>${d.getDate()}</span>${g?`<i style="background:${g.color}">${_ce(g.abbr||g.name)}</i>`:''}</div>`;}).join('');
+  o.innerHTML=`<div class="cal-gmb"><div class="cal-gt">결사 · 룻 설정</div><div class="cal-sub">달력 날짜 칸 오른쪽 위에 그날의 룻 결사가 색 알약으로 표시됩니다</div>
+  <div class="cal-gcols"><div class="cal-gcol" style="width:360px"><div class="cal-lb" style="margin-top:0">1. 결사 목록 <span>(색 · 이름 · 약칭)</span></div>${grows||'<div class="cal-none">결사를 추가하세요</div>'}<button class="cal-add" onclick="_calGAdd()">＋ 결사 추가</button></div>
+  <div class="cal-gcol" style="flex:1"><div class="cal-lb" style="margin-top:0">2. 날짜별 룻 결사 지정</div>
+  <div class="cal-mt"><button class="${lm==='cycle'?'on':''}" onclick="_calLM('cycle')">순환 (추천)</button><button class="${lm==='range'?'on':''}" onclick="_calLM('range')">기간 지정</button><button class="${lm==='single'?'on':''}" onclick="_calLM('single')">개별 날짜</button></div>
+  ${c.guilds.length?body:'<div class="cal-none">먼저 결사를 추가하세요</div>'}
+  <div class="cal-lb">미리보기 (14일)</div><div class="cal-mini">${mini}</div>
+  <div class="cal-lb">예외 <span>(위 설정보다 우선)</span></div>${exr}<button class="cal-add" onclick="_calExAdd()">＋ 예외 날짜 추가</button></div></div>
+  <button class="shot-generate-btn" style="margin-top:14px" onclick="_calCloseGuilds()">닫기 (자동 저장됨)</button></div>`;
+}
+function _calGAdd(){const c=_calLoad();c.guilds.push({id:'g'+Date.now().toString(36)+c.guilds.length,name:'',abbr:'',color:_CAL_GPAL[c.guilds.length%_CAL_GPAL.length]});if(!c.cycle.first)c.cycle.first=c.guilds[0].id;_calSave();_calRenderGuilds();}
+function _calGName(id,v){const c=_calLoad(),g=_calGuildById(c,id);if(!g)return;const auto=g.abbr===''||g.abbr===g.name.slice(0,2);g.name=v;if(auto){g.abbr=v.slice(0,2);const ab=document.getElementById('cal-ab-'+id);if(ab)ab.value=g.abbr;}_calSave();}
+function _calGSet(id,f,v,quiet){const g=_calGuildById(_calLoad(),id);if(!g)return;g[f]=v;_calSave();}
+function _calGMove(id,dir){const c=_calLoad(),i=c.guilds.findIndex(g=>g.id===id),j=i+dir;if(i<0||j<0||j>=c.guilds.length)return;[c.guilds[i],c.guilds[j]]=[c.guilds[j],c.guilds[i]];_calSave();_calRenderGuilds();}
+function _calGDel(id){
+  const c=_calLoad();c.guilds=c.guilds.filter(g=>g.id!==id);
+  c.ranges=c.ranges.filter(r=>r.g!==id);c.singles=c.singles.filter(r=>r.g!==id);c.excs=c.excs.filter(r=>r.g!==id);
+  if(c.cycle.first===id)c.cycle.first=c.guilds[0]?c.guilds[0].id:'';
+  _calSave();_calRenderGuilds();
+}
+function _calLM(m){_calLoad().lootMode=m;_calSave();_calRenderGuilds();}
+function _calCy(f,v){const c=_calLoad();c.cycle[f]=f==='days'?Math.max(1,parseInt(v)||1):v;_calSave();_calRenderGuilds();}
+function _calFirstG(){const c=_calLoad();return c.guilds[0]?c.guilds[0].id:'';}
+function _calRgAdd(){const c=_calLoad(),t=_cs(new Date());c.ranges.push({s:t,e:t,g:_calFirstG()});_calSave();_calRenderGuilds();}
+function _calRg(i,f,v){const r=_calLoad().ranges[i];if(r){r[f]=v;_calSave();_calRenderGuilds();}}
+function _calRgDel(i){_calLoad().ranges.splice(i,1);_calSave();_calRenderGuilds();}
+function _calSgAdd(){const c=_calLoad();c.singles.push({d:_cs(new Date()),g:_calFirstG()});_calSave();_calRenderGuilds();}
+function _calSg(i,f,v){const r=_calLoad().singles[i];if(r){r[f]=v;_calSave();_calRenderGuilds();}}
+function _calSgDel(i){_calLoad().singles.splice(i,1);_calSave();_calRenderGuilds();}
+function _calExAdd(){const c=_calLoad();if(!c.guilds.length)return;c.excs.push({d:_cs(new Date()),g:_calFirstG()});_calSave();_calRenderGuilds();}
+function _calEx(i,f,v){const r=_calLoad().excs[i];if(r){r[f]=v;_calSave();_calRenderGuilds();}}
+function _calExDel(i){_calLoad().excs.splice(i,1);_calSave();_calRenderGuilds();}
+// ── 이미지 저장 ──
+function _calDownload(){
+  const el=document.getElementById('cal-img');
+  if(!el){showToast('먼저 기간을 설정해 주세요.');return;}
+  const btn=document.getElementById('cal-dl-btn');
+  if(btn){btn.textContent='저장 중...';btn.disabled=true;}
+  html2canvas(el,{scale:2,backgroundColor:null,useCORS:true,logging:false}).then(canvas=>{
+    const a=document.createElement('a'),d=new Date();
+    a.download=`결사달력_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.png`;
+    a.href=canvas.toDataURL('image/png');a.click();
+    if(btn){btn.textContent='📥 이미지 저장';btn.disabled=false;}
+  }).catch(()=>{showToast('이미지 저장 실패. 다시 시도해 주세요.');if(btn){btn.textContent='📥 이미지 저장';btn.disabled=false;}});
+}
+function buildCalView(){
+  const v=document.getElementById('cal-view');if(!v)return;
+  _calLoad();
+  const sig=bosses.length+'|'+events.length+'|'+bosses.map(b=>getK(b.id).lastKill?1:0).join('');
+  if(!document.getElementById('cal-cfg')){
+    v.innerHTML='<div class="cal-wrap"><div class="cal-cfg" id="cal-cfg"></div><div class="cal-pvw"><div id="cal-warn"></div><div id="cal-pv"></div></div></div>';
+    _calRenderCfg();_calSig=sig;
+  }else if(sig!==_calSig){_calRenderCfg();_calSig=sig;}
+  _calPreview();
 }
 
 // ═══════════════════════════════
