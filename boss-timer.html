@@ -2461,29 +2461,28 @@ function _calImageHtml(c,rg){
   h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:${TH.hd};color:#fff;font-weight:800;font-size:16px"><span>결사 보스 달력</span><span style="color:#ffd978">${_cmd(from)} ~ ${_cmd(to)}</span></div>`;
   h+=`<div style="margin:12px 14px 4px;border-radius:9px;padding:9px 14px;background:${TH.memo};color:${TH.hd};font-weight:800;font-size:15px">${modeTxt} · 예상 일정</div>`;
   const cell=(d,m)=>{
-    const ok=d.getMonth()===m&&d>=from&&d<=to;
+    const ok=d>=from&&d<=to;
     if(!ok)return `<div style="min-height:82px"></div>`;
     const wd=d.getDay(),ds=_cs(d);
     const items=(days[ds]||[]).slice().sort((a,b)=>a.bi-b.bi||a.k-b.k);
     const evs=evsOn.filter(e=>e.evType!=='period'&&getEventsForDate(d).some(x=>x.id===e.id));
     const g=_calGuildOf(c,d);if(g)usedG.add(g.id);
-    const num=ds===today?`<span style="background:${TH.hd};color:#fff;border-radius:10px;padding:0 7px">${d.getDate()}</span>`:d.getDate();
+    const dl=(d.getDate()===1||d.getTime()===from.getTime())?(d.getMonth()+1)+'/'+d.getDate():d.getDate();
+    const num=ds===today?`<span style="background:${TH.hd};color:#fff;border-radius:10px;padding:0 7px">${dl}</span>`:dl;
     const chip=g?`<span style="background:${g.color};color:#fff;border-radius:9px;padding:0 7px;font-size:10px;font-weight:800;line-height:15px;display:inline-block">${_ce(g.abbr||g.name)}</span>`:'';
     return `<div style="min-height:82px;box-sizing:border-box;border-radius:7px;padding:4px 6px;background:${TH.cell};border:${wd===0?TH.sunb:wd===6?TH.satb:TH.cb}"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin-bottom:2px;color:${wd===0?TH.sun:wd===6?TH.sat:TH.dn}"><span>${num}</span>${chip}</div>`
       +items.map(x=>x.k?`<div style="font-size:11px;font-weight:700;line-height:1.42;background:${TH.kbg};color:${TH.ktx};border-radius:4px;padding:0 4px;margin:.5px 0;white-space:nowrap">⚡${_ce(x.n)}</div>`
         :`<div style="font-size:11px;font-weight:700;line-height:1.42;display:flex;align-items:center;gap:5px;white-space:nowrap"><span style="width:5px;height:5px;border-radius:50%;background:#51627f;flex-shrink:0;display:inline-block"></span>${_ce(x.n)}</div>`).join('')
       +evs.map(e=>`<div style="font-size:11px;font-weight:700;line-height:1.42;background:${TH.ebg};color:${TH.etx};border-radius:4px;padding:0 4px;margin:.5px 0;white-space:nowrap">${_ce(e.name)}</div>`).join('')+`</div>`;
   };
-  let y=from.getFullYear(),m=from.getMonth();
-  while(y<to.getFullYear()||(y===to.getFullYear()&&m<=to.getMonth())){
-    const first=new Date(y,m,1),last=new Date(y,m+1,0);
-    h+=`<div style="font-size:17px;font-weight:900;margin:10px 16px 6px;color:${TH.tx}">${y}년 ${m+1}월</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 14px 14px">`;
+  {
+    h+=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 14px 14px">`;
     dow.forEach((w,i)=>{h+=`<div style="font-size:12px;font-weight:800;text-align:center;padding:3px;color:${i===0?TH.sun:i===6?TH.sat:TH.dn}">${w}</div>`;});
-    const st=new Date(y,m,1-first.getDay());
-    const weeks=Math.ceil((first.getDay()+last.getDate())/7);
+    const st=new Date(from.getFullYear(),from.getMonth(),from.getDate()-from.getDay());
+    const weeks=Math.ceil((from.getDay()+_cDays(from,to)+1)/7);
     for(let wk=0;wk<weeks;wk++){
       const ds=[...Array(7)].map((_,i)=>new Date(st.getFullYear(),st.getMonth(),st.getDate()+wk*7+i));
-      const inR=d=>d.getMonth()===m&&d>=from&&d<=to;
+      const inR=d=>d>=from&&d<=to;
       if(!ds.some(inR))continue;
       perEv.forEach(pe=>{
         const cs=ds.map((d,i)=>inR(d)&&d>=pe.s&&d<=pe.e?i:-1).filter(i=>i>=0);
@@ -2493,16 +2492,15 @@ function _calImageHtml(c,rg){
       let i=0;
       while(i<7){
         const d=ds[i],xi=inR(d)?xIdx(d):-1;
-        if(xi<0){h+=cell(d,m);i++;continue;}
+        if(xi<0){h+=cell(d);i++;continue;}
         let j=i;while(j+1<7&&inR(ds[j+1])&&xIdx(ds[j+1])===xi)j++;
         const n=j-i+1,p=xp[xi],cl=col(p.nm);
         const cont=ds[i]>p.s,more=ds[j]<p.e;
-        h+=`<div style="grid-column:${i+1} / ${j+2};display:grid;grid-template-columns:repeat(${n},1fr);gap:4px;border:2px solid ${cl};border-radius:11px;padding:4px;background:${cl}14;${cont?'border-left-style:dashed;':''}${more?'border-right-style:dashed;':''}"><div style="grid-column:1/-1;font-size:11px;font-weight:900;color:${cl}"><span style="background:${cl};color:#fff;border-radius:5px;padding:1px 8px;margin-right:6px">${_ce(p.nm)}</span>${n>1||!cont?_cmd(p.s)+'~'+_cmd(p.e):''}</div>${ds.slice(i,j+1).map(d2=>cell(d2,m)).join('')}</div>`;
+        h+=`<div style="grid-column:${i+1} / ${j+2};display:grid;grid-template-columns:repeat(${n},1fr);gap:4px;border:2px solid ${cl};border-radius:11px;padding:4px;background:${cl}14;${cont?'border-left-style:dashed;':''}${more?'border-right-style:dashed;':''}"><div style="grid-column:1/-1;font-size:11px;font-weight:900;color:${cl}"><span style="background:${cl};color:#fff;border-radius:5px;padding:1px 8px;margin-right:6px">${_ce(p.nm)}</span>${n>1||!cont?_cmd(p.s)+'~'+_cmd(p.e):''}</div>${ds.slice(i,j+1).map(d2=>cell(d2)).join('')}</div>`;
         i=j+1;
       }
     }
     h+=`</div>`;
-    m++;if(m>11){m=0;y++;}
   }
   const legend=c.guilds.filter(g=>usedG.has(g.id));
   h+=`<div style="font-size:11px;text-align:center;padding:0 0 12px;color:${TH.ft}">`;
