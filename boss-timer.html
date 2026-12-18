@@ -2328,7 +2328,7 @@ function _shotBuild(panel){
     }
     return u;
   };
-  const bodyOf=u=>`<span style="display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0"><span style="font-size:14px;font-weight:800;color:${u.isEv?th.ev:th.nm};white-space:nowrap">${esc(u.name)}</span>${u.loot}${u.tag}${u.memo?`<span style="font-size:11px;font-weight:600;color:${th.ev};white-space:nowrap">${esc(u.memo)}</span>`:''}${u.range?`<span style="font-size:11px;font-weight:600;color:${th.sub};white-space:nowrap">~ ${u.range}</span>`:''}</span>`;
+  const bodyOf=u=>`<span style="display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0"><span style="font-size:14px;font-weight:800;color:${u.isEv?th.ev:th.nm};white-space:nowrap">${esc(u.name)}</span>${u.loot}${u.tag}${u.memo?`<span style="font-size:11px;font-weight:600;color:${th.ev};white-space:nowrap">${esc(u.memo)}</span>`:''}</span>`;
   const itemHtml=(u,last,dot)=>{
     const clk=false;
     const click='';
@@ -2337,14 +2337,15 @@ function _shotBuild(panel){
   const periodCard=(ps,railName,units)=>{
     const sorted=units.slice().sort((x,y)=>(x.min-y.min)||(x.idx-y.idx));
     const groups=new Map();
-    sorted.forEach(u=>{if(!groups.has(u.timeStr))groups.set(u.timeStr,{t:u.timeStr,list:[]});groups.get(u.timeStr).list.push(u);});
+    sorted.forEach(u=>{const gk=u.timeStr+(u.range?'~'+u.range:'');if(!groups.has(gk))groups.set(gk,{t:u.range?u.timeStr+'~'+u.range:u.timeStr,list:[]});groups.get(gk).list.push(u);});
+    const tw=units.some(u=>u.range)?128:56;
     const gs=[...groups.values()];
     const rail=`<div style="width:32px;flex-shrink:0;background:${ps.rail};color:${ps.deep};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0;font-size:15px;font-weight:900;line-height:1.25">${[...railName].map(ch=>`<div>${ch}</div>`).join('')}</div>`;
     const rows=gs.map((g,k)=>{
       const small=g.t==='처치 가능';
       const bs=g.list.filter(x=>x.boss);
       const tclick='';
-      return `<div style="display:flex;gap:10px;padding:5px 12px 5px 10px;${k<gs.length-1?`border-bottom:1px dashed ${th.line};`:''}align-items:flex-start"><div${tclick} style="width:56px;flex-shrink:0;font-size:${small?'14px':'19px'};font-weight:800;color:${ps.deep};line-height:${small?'1.7':'1.3'};white-space:nowrap">${g.t}</div><div style="flex:1;min-width:0">${g.list.map((u,j)=>itemHtml(u,j===g.list.length-1,ps.deep)).join('')}</div></div>`;
+      return `<div style="display:flex;gap:10px;padding:5px 12px 5px 10px;${k<gs.length-1?`border-bottom:1px dashed ${th.line};`:''}align-items:flex-start"><div${tclick} style="width:${tw}px;flex-shrink:0;font-size:${small?'14px':'19px'};font-weight:800;color:${ps.deep};line-height:${small?'1.7':'1.3'};white-space:nowrap">${g.t}</div><div style="flex:1;min-width:0">${g.list.map((u,j)=>itemHtml(u,j===g.list.length-1,ps.deep)).join('')}</div></div>`;
     }).join('');
     return `<div style="display:flex;margin:0 10px 6px;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18);${th.cardBorder?`border:1.5px solid ${th.cardBorder};`:''}">${rail}<div style="flex:1;min-width:0;background:${ps.card};display:flex;flex-direction:column;justify-content:center">${rows}</div></div>`;
   };
