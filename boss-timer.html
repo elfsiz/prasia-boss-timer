@@ -587,6 +587,7 @@ input[type="date"]{color-scheme:dark}
       <button type="button" class="ev-type-btn" id="ev-type-fixed" onclick="setEvType('fixed')">🕐 고정 시간</button>
       <button type="button" class="ev-type-btn" id="ev-type-period" onclick="setEvType('period')">📅 기간 (날짜 지정)</button>
       <button type="button" class="ev-type-btn" id="ev-type-once" onclick="setEvType('once')">📌 단일 (특정 날짜·시각)</button>
+      <button type="button" class="ev-type-btn" id="ev-type-slot" onclick="setEvType('slot')">🗓 시간대 (매일·날짜 지정)</button>
     </div>
   </div>
   <div id="ev-repeat-fields">
@@ -622,6 +623,28 @@ input[type="date"]{color-scheme:dark}
         </div>
         <div class="fdesc" style="margin:6px 0 0">종료일만 비우면 시작일부터 계속, 시작일만 비우면 종료일까지 적용됩니다.</div>
       </div>
+    </div>
+  </div>
+  <div id="ev-slot-fields" style="display:none">
+    <div class="fgrp">
+      <label class="flbl">적용 날짜</label>
+      <div class="fx-mode"><button type="button" id="ev-sl-daily" class="on" onclick="setSlMode('daily')">매일</button><button type="button" id="ev-sl-dates" onclick="setSlMode('dates')">날짜 지정</button></div>
+      <div id="ev-sl-daily-box">
+        <div class="fdesc">매일 같은 시간대가 적용됩니다. 필요하면 적용 기간을 정하세요. (비우면 계속 적용)</div>
+        <div class="fx-range-box">
+          <input class="finput" id="ev-sl-from" type="date"><span class="fixed-time-sep">부터</span><input class="finput" id="ev-sl-to" type="date"><span class="fixed-time-sep">까지</span>
+          <div class="fx-quick"><button type="button" onclick="fxQuick('month','ev-sl')">이번 달 전체</button><button type="button" onclick="fxQuick('week','ev-sl')">이번 주</button><button type="button" onclick="fxQuick('clear','ev-sl')">기간 비우기</button></div>
+        </div>
+      </div>
+      <div id="ev-sl-dates-box" style="display:none">
+        <div class="fdesc">날짜를 골라 추가하세요. 여러 날짜를 넣을 수 있습니다.</div>
+        <div class="fx-range-box"><input class="finput" id="ev-sl-pick" type="date"><button type="button" class="fixed-add-btn" style="width:auto;padding:7px 14px" onclick="addSlDate()">+ 추가</button>
+          <div class="fx-quick" id="ev-sl-chips"></div></div>
+      </div>
+    </div>
+    <div class="fgrp"><label class="flbl">시간대</label>
+      <div class="hm-row"><select class="hm-sel" id="ev-sl-sh"></select><span class="hm-colon">:</span><select class="hm-sel" id="ev-sl-sm"></select><span class="hm-colon" style="margin:0 6px">~</span><select class="hm-sel" id="ev-sl-eh"></select><span class="hm-colon">:</span><select class="hm-sel" id="ev-sl-em"></select></div>
+      <div class="fdesc" style="margin-top:6px">종료 시각이 시작보다 이르면 다음 날까지로 처리됩니다. (예: 23:00 ~ 01:00)</div>
     </div>
   </div>
   <div id="ev-once-fields" style="display:none">
@@ -1608,6 +1631,8 @@ function setEvType(type){
   document.getElementById('ev-period-fields').style.display=type==='period'?'block':'none';
   document.getElementById('ev-once-fields').style.display=type==='once'?'block':'none';
   document.getElementById('ev-monthly-fields').style.display=type==='monthly'?'block':'none';
+  document.getElementById('ev-slot-fields').style.display=type==='slot'?'block':'none';
+  document.getElementById('ev-type-slot').classList.toggle('on',type==='slot');
   document.getElementById('ev-type-repeat').classList.toggle('on',type==='repeat');
   document.getElementById('ev-type-fixed').classList.toggle('on',type==='fixed');
   document.getElementById('ev-type-period').classList.toggle('on',type==='period');
@@ -1617,6 +1642,7 @@ function setEvType(type){
   else if(type==='period'){if(!document.getElementById('ev-pstart-h')?.options.length){fillHM('ev-pstart-h','ev-pstart-m','00:00');}if(!document.getElementById('ev-pend-h')?.options.length){fillHM('ev-pend-h','ev-pend-m','00:00');}}
   else if(type==='once'){if(!document.getElementById('ev-once-h')?.options.length){fillHM('ev-once-h','ev-once-m','20:00');}}
   else if(type==='fixed'){if(!document.getElementById('ev-fixed-times-wrap')?.children.length){addEvFixedTimeRow();}}
+  else if(type==='slot'){if(!document.getElementById('ev-sl-sh')?.options.length){fillHM('ev-sl-sh','ev-sl-sm','19:00');fillHM('ev-sl-eh','ev-sl-em','21:00');}}
   else if(type==='monthly'){
     // 1~31 날짜 버튼 생성 (비어있을 때만)
     const wrap=document.getElementById('ev-month-days');
@@ -1634,8 +1660,16 @@ function setEvType(type){
 function _ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function _fxIn(ev,d){const k=_ymd(d);if(ev.fxFrom&&k<ev.fxFrom)return false;if(ev.fxTo&&k>ev.fxTo)return false;return true;}
 function _fxLabel(ev){if(!ev.fxFrom&&!ev.fxTo)return '';const y=new Date().getFullYear();const f=k=>k?((+k.slice(0,4)!==y?k.slice(2,4)+'/':'')+k.slice(5,7)+'/'+k.slice(8,10)):'';return f(ev.fxFrom)+' ~ '+f(ev.fxTo);}
+let _slDates=[];
+function _slOn(ev,d){if(ev.slotMode==='dates')return (ev.slotDates||[]).includes(_ymd(d));return _fxIn({fxFrom:ev.fxFrom,fxTo:ev.fxTo},d);}
+function setSlMode(m){document.getElementById('ev-sl-daily').classList.toggle('on',m==='daily');document.getElementById('ev-sl-dates').classList.toggle('on',m==='dates');document.getElementById('ev-sl-daily-box').style.display=m==='daily'?'block':'none';document.getElementById('ev-sl-dates-box').style.display=m==='dates'?'block':'none';}
+function renderSlChips(){const w=document.getElementById('ev-sl-chips');if(!w)return;w.innerHTML=_slDates.map(k=>`<button type="button" onclick="delSlDate('${k}')">${k.slice(5,7)}/${k.slice(8,10)} ✕</button>`).join('')||'<span style="font-size:11.5px;color:var(--t3)">선택된 날짜가 없습니다.</span>';}
+function addSlDate(){const v=document.getElementById('ev-sl-pick').value;if(!v)return;if(!_slDates.includes(v)){_slDates.push(v);_slDates.sort();}document.getElementById('ev-sl-pick').value='';renderSlChips();}
+function delSlDate(k){_slDates=_slDates.filter(x=>x!==k);renderSlChips();}
+function _slLabel(ev){const t=`${stripSec(ev.start)} ~ ${stripSec(ev.end)}`;return t;}
 function setFxMode(m){document.getElementById('ev-fx-all').classList.toggle('on',m==='all');document.getElementById('ev-fx-rng').classList.toggle('on',m==='range');document.getElementById('ev-fx-range').style.display=m==='range'?'block':'none';}
-function fxQuick(k){const n=new Date(),f=document.getElementById('ev-fx-from'),t=document.getElementById('ev-fx-to');
+function fxQuick(k,pre='ev-fx'){const n=new Date(),f=document.getElementById(pre+'-from'),t=document.getElementById(pre+'-to');
+  if(k==='clear'){f.value='';t.value='';return;}
   if(k==='month'){f.value=_ymd(new Date(n.getFullYear(),n.getMonth(),1));t.value=_ymd(new Date(n.getFullYear(),n.getMonth()+1,0));}
   else if(k==='week'){const dw=(n.getDay()+6)%7;f.value=_ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-dw));t.value=_ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-dw+6));}
   else if(k==='noend'){t.value='';if(!f.value)f.value=_ymd(n);}}
@@ -1663,6 +1697,8 @@ function openEventModal(ev=null){
   document.getElementById('ev-memo').value=ev?.memo||'';
   const evType=ev?.evType||'repeat';
   setEvType(evType);
+  if(evType!=='slot'){_slDates=[];renderSlChips();setSlMode('daily');['ev-sl-from','ev-sl-to','ev-sl-pick'].forEach(i=>document.getElementById(i).value='');fillHM('ev-sl-sh','ev-sl-sm','19:00');fillHM('ev-sl-eh','ev-sl-em','21:00');}
+  if(evType!=='fixed'){document.getElementById('ev-fx-from').value='';document.getElementById('ev-fx-to').value='';setFxMode('all');}
   if(evType==='monthly'){
     setEvType('monthly');
     // 날짜 버튼 생성 후 선택 복원
@@ -1677,6 +1713,11 @@ function openEventModal(ev=null){
     document.getElementById('ev-fixed-times-wrap').innerHTML='';
     if(ev?.fixedTimes?.length){ev.fixedTimes.forEach(ft=>addEvFixedTimeRow(ft.day,ft.hh,ft.mm));}else{addEvFixedTimeRow();}
     document.getElementById('ev-fx-from').value=ev?.fxFrom||'';document.getElementById('ev-fx-to').value=ev?.fxTo||'';setFxMode(ev&&(ev.fxFrom||ev.fxTo)?'range':'all');
+    document.querySelectorAll('.dp-btn').forEach(btn=>{btn.classList.remove('on');btn.onclick=()=>btn.classList.toggle('on');});
+  }else if(evType==='slot'){
+    _slDates=[...(ev?.slotDates||[])];renderSlChips();setSlMode(ev?.slotMode==='dates'?'dates':'daily');
+    document.getElementById('ev-sl-from').value=ev?.fxFrom||'';document.getElementById('ev-sl-to').value=ev?.fxTo||'';document.getElementById('ev-sl-pick').value='';
+    fillHM('ev-sl-sh','ev-sl-sm',stripSec(ev?.start)||'19:00');fillHM('ev-sl-eh','ev-sl-em',stripSec(ev?.end)||'21:00');
     document.querySelectorAll('.dp-btn').forEach(btn=>{btn.classList.remove('on');btn.onclick=()=>btn.classList.toggle('on');});
   }else if(evType==='period'){
     const ps=ev?.pstart?new Date(ev.pstart):null,pe=ev?.pend?new Date(ev.pend):null;
@@ -1703,7 +1744,7 @@ function saveEvent(){
   if(!name){alert('이벤트 이름을 입력해 주세요.');return;}
   const cat='etc';
   const memo=document.getElementById('ev-memo').value.trim();
-  const activeType=['repeat','fixed','period','once','monthly'].find(t=>document.getElementById('ev-type-'+t).classList.contains('on'))||'repeat';
+  const activeType=['repeat','fixed','period','once','monthly','slot'].find(t=>document.getElementById('ev-type-'+t).classList.contains('on'))||'repeat';
   let evData={id:editEvId||Date.now(),name,cat,memo,evType:activeType};
   if(activeType==='monthly'){
     const monthDays=[...document.querySelectorAll('#ev-month-days .mdp-btn.on')].map(b=>parseInt(b.dataset.d));
@@ -1711,6 +1752,14 @@ function saveEvent(){
     const allDay=document.getElementById('ev-mallday').checked;
     const start=allDay?'00:00':getSelHM('ev-mstart-h','ev-mstart-m'),end=allDay?'23:59':start;
     evData={...evData,monthDays,allDay,start,end,days:[],pstart:'',pend:'',onceDt:'',fixedTimes:[]};
+  } else if(activeType==='slot'){
+    const mode=document.getElementById('ev-sl-dates').classList.contains('on')?'dates':'daily';
+    const start=getSelHM('ev-sl-sh','ev-sl-sm'),end=getSelHM('ev-sl-eh','ev-sl-em');
+    if(start===end){alert('시작 시각과 종료 시각이 같습니다. 시간대를 확인해 주세요.');return;}
+    let slotDates=[],fxFrom='',fxTo='';
+    if(mode==='dates'){slotDates=[..._slDates];if(!slotDates.length){alert('날짜를 하나 이상 추가해 주세요.');return;}}
+    else{fxFrom=document.getElementById('ev-sl-from').value;fxTo=document.getElementById('ev-sl-to').value;if(fxFrom&&fxTo&&fxTo<fxFrom){alert('종료일이 시작일보다 빠릅니다.');return;}}
+    evData={...evData,slotMode:mode,slotDates,fxFrom,fxTo,start,end,days:[],pstart:'',pend:'',onceDt:'',fixedTimes:[]};
   } else if(activeType==='fixed'){
     const fixedTimes=getEvFixedTimes();
     if(!fixedTimes.length){alert('시각을 하나 이상 추가해 주세요.');return;}
@@ -1757,6 +1806,7 @@ function getEventsForDate(targetDate){
     if(ev.evType==='once'){const od=new Date(ev.onceDt);return od>=dayStart&&od<=dayEnd;}
     if(ev.evType==='fixed'){return _fxIn(ev,targetDate)&&ev.fixedTimes?.some(ft=>ft.day===dow);}
     if(ev.evType==='monthly'){return ev.monthDays?.includes(targetDate.getDate());}
+    if(ev.evType==='slot'){return _slOn(ev,targetDate);}
     return ev.days.includes(7)||ev.days.includes(dow);
   });
 }
@@ -1879,7 +1929,7 @@ function buildSchedContent(dayOffset=0){
       timeLabel=`${String(od.getHours()).padStart(2,'0')}:${String(od.getMinutes()).padStart(2,'0')}`;
     }else{
       const [sh,sm2]=ev.start.split(':').map(Number),[eh,em]=ev.end.split(':').map(Number);
-      startMs=new Date(targetDate).setHours(sh,sm2,0,0);endMs=new Date(targetDate).setHours(eh,em,0,0);
+      startMs=new Date(targetDate).setHours(sh,sm2,0,0);endMs=new Date(targetDate).setHours(eh,em,0,0);if(ev.evType==='slot'&&endMs<=startMs)endMs=new Date(new Date(targetDate).setDate(targetDate.getDate()+1)).setHours(eh,em,0,0);
       timeLabel=ev.allDay?'00:00 ~ 23:59':(ev.start===ev.end?stripSec(ev.start):`${stripSec(ev.start)} ~ ${stripSec(ev.end)}`);
     }
     evItems.push({...ev,startMs,endMs,timeLabel,isPast:endMs<=nowMs,isNow:startMs<=nowMs&&nowMs<endMs});
@@ -1951,6 +2001,7 @@ function buildSchedContent(dayOffset=0){
     else if(ev.evType==='fixed'){ev.fixedTimes?.forEach(ft=>{if(ft.day!==tmrDow||!_fxIn(ev,tmrStart))return;const d=new Date(tmrStart);d.setHours(parseInt(ft.hh),parseInt(ft.mm),0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)dawnItems.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});});}
     else if(ev.evType==='once'){const ms=new Date(ev.onceDt).getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)dawnItems.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});}
     else if(ev.evType==='monthly'&&ev.monthDays?.includes(tmrStart.getDate())){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)dawnItems.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});}
+    else if(ev.evType==='slot'&&_slOn(ev,tmrStart)){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)dawnItems.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});}
     else if(ev.evType==='repeat'&&(ev.days.includes(7)||ev.days.includes(tmrDow))){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)dawnItems.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});}
   });
   dawnItems.sort((a,b)=>a.timeMs-b.timeMs);
@@ -1981,6 +2032,11 @@ function buildSchedContent(dayOffset=0){
         const grouped={};(ev.fixedTimes||[]).forEach(ft=>{if(!grouped[ft.day])grouped[ft.day]=[];grouped[ft.day].push(`${ft.hh}:${ft.mm}`);});
         const rows=Object.entries(grouped).map(([d,times])=>`<span class="ev-day-chip">${DAY_KR2[d]} ${times.join('·')}</span>`).join('');
         const _fl=_fxLabel(ev);schedInfo=`<div class="ev-days-row"><span class="ev-period-chip" style="background:rgba(91,156,240,.1);color:var(--blue);border-color:rgba(91,156,240,.3)">🕐 고정</span>${_fl?`<span class="ev-period-chip" style="background:var(--gold-bg);color:var(--gold2);border-color:rgba(184,134,11,.4)">📅 ${_fl}</span>`:''}${ev.fxTo&&ev.fxTo<_ymd(new Date())?'<span class="ev-memo" style="margin-left:4px">· 기간 종료</span>':''}</div><div class="ev-days-row">${rows}</div><div class="ev-time-row"><span class="ev-memo">${ev.memo||''}</span></div>`;
+      }else if(ev.evType==='slot'){
+        const dl=ev.slotMode==='dates'?(ev.slotDates||[]).map(k=>k.slice(5,7)+'/'+k.slice(8,10)).join('·'):'매일';
+        const fl=ev.slotMode==='dates'?'':_fxLabel(ev);
+        const ended=ev.slotMode==='dates'?((ev.slotDates||[]).length&&(ev.slotDates||[]).every(k=>k<_ymd(new Date()))):(ev.fxTo&&ev.fxTo<_ymd(new Date()));
+        schedInfo=`<div class="ev-days-row"><span class="ev-period-chip" style="background:rgba(91,156,240,.1);color:var(--blue);border-color:rgba(91,156,240,.3)">🗓 시간대</span><span class="ev-day-chip">${dl}</span>${fl?`<span class="ev-period-chip" style="background:var(--gold-bg);color:var(--gold2);border-color:rgba(184,134,11,.4)">📅 ${fl}</span>`:''}${ended?'<span class="ev-memo" style="margin-left:4px">· 기간 종료</span>':''}</div><div class="ev-time-row"><span class="ev-time">${_slLabel(ev)}</span><span class="ev-memo">${ev.memo||''}</span></div>`;
       }else if(ev.evType==='once'){
         const od=new Date(ev.onceDt);
         const fmtDT2=d=>`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -1992,7 +2048,7 @@ function buildSchedContent(dayOffset=0){
         const dayStr=ev.days.includes(7)?'매일':ev.days.map(d=>DAY_KR[d]).join('·');
         schedInfo=`<div class="ev-days-row"><span class="ev-day-chip">${dayStr}</span></div><div class="ev-time-row"><span class="ev-time">${ev.allDay?'00:00 ~ 23:59':(ev.start===ev.end?ev.start:ev.start+' ~ '+ev.end)}</span><span class="ev-memo">${ev.memo||''}</span></div>`;
       }
-      html+=`<div class="ev-card"${ev.evType==='fixed'&&ev.fxTo&&ev.fxTo<_ymd(new Date())?' style="opacity:.55"':''}><div class="ev-card-top"><span class="ev-name">${ev.name}</span></div>${schedInfo}<div class="ev-actions"><button class="cbtn" onclick="openEventModal(events.find(e=>e.id===${ev.id}))">편집</button><button class="cbtn danger" onclick="delEvent(${ev.id})">삭제</button></div></div>`;
+      html+=`<div class="ev-card"${((ev.evType==='fixed'||(ev.evType==='slot'&&ev.slotMode!=='dates'))&&ev.fxTo&&ev.fxTo<_ymd(new Date()))||(ev.evType==='slot'&&ev.slotMode==='dates'&&(ev.slotDates||[]).length&&ev.slotDates.every(k=>k<_ymd(new Date())))?' style="opacity:.55"':''}><div class="ev-card-top"><span class="ev-name">${ev.name}</span></div>${schedInfo}<div class="ev-actions"><button class="cbtn" onclick="openEventModal(events.find(e=>e.id===${ev.id}))">편집</button><button class="cbtn danger" onclick="delEvent(${ev.id})">삭제</button></div></div>`;
     });
   }
   html+=`</div></div>`;
@@ -2160,7 +2216,7 @@ function _buildEvItemsForDate(nowMs,targetDate){
     if(ev.evType==='period'){startMs=new Date(ev.pstart).getTime();endMs=new Date(ev.pend).getTime();const fmtT=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;timeLabel=`${fmtT(new Date(ev.pstart))} ~ ${fmtT(new Date(ev.pend))}`;}
     else if(ev.evType==='once'){const od=new Date(ev.onceDt);startMs=od.getTime();endMs=startMs+3600000;timeLabel=`${String(od.getHours()).padStart(2,'0')}:${String(od.getMinutes()).padStart(2,'0')}`;}
     else if(ev.evType==='monthly'){const[sh,sm2]=ev.start.split(':').map(Number),[eh,em]=ev.end.split(':').map(Number);const sd=new Date(td);sd.setHours(sh,sm2,0,0);const ed=new Date(td);ed.setHours(eh,em,0,0);startMs=sd.getTime();endMs=ed.getTime();timeLabel=ev.allDay?'00:00 ~ 23:59':(ev.start===ev.end?stripSec(ev.start):`${stripSec(ev.start)} ~ ${stripSec(ev.end)}`);}
-    else{const[sh,sm2]=ev.start.split(':').map(Number),[eh,em]=ev.end.split(':').map(Number);const sd=new Date(td);sd.setHours(sh,sm2,0,0);const ed=new Date(td);ed.setHours(eh,em,0,0);startMs=sd.getTime();endMs=ed.getTime();timeLabel=ev.allDay?'00:00 ~ 23:59':(ev.start===ev.end?stripSec(ev.start):`${stripSec(ev.start)} ~ ${stripSec(ev.end)}`);}
+    else{const[sh,sm2]=ev.start.split(':').map(Number),[eh,em]=ev.end.split(':').map(Number);const sd=new Date(td);sd.setHours(sh,sm2,0,0);const ed=new Date(td);ed.setHours(eh,em,0,0);if(ev.evType==='slot'&&ed<=sd)ed.setDate(ed.getDate()+1);startMs=sd.getTime();endMs=ed.getTime();timeLabel=ev.allDay?'00:00 ~ 23:59':(ev.start===ev.end?stripSec(ev.start):`${stripSec(ev.start)} ~ ${stripSec(ev.end)}`);}
     items.push({...ev,startMs,endMs,timeLabel,isPast:endMs<=nowMs,isNow:startMs<=nowMs&&nowMs<endMs});
   });
   items.sort((a,b)=>a.startMs-b.startMs);return items;
@@ -2187,6 +2243,7 @@ function _buildDawnItems(dayOffset){
     else if(ev.evType==='fixed'){ev.fixedTimes?.forEach(ft=>{if(ft.day!==tmrDow||!_fxIn(ev,tmrStart))return;const d=new Date(tmrStart);d.setHours(parseInt(ft.hh),parseInt(ft.mm),0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)items.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_ph(ms)});});}
     else if(ev.evType==='once'){const ms=new Date(ev.onceDt).getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)items.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_ph(ms)});}
     else if(ev.evType==='monthly'&&ev.monthDays?.includes(tmrStart.getDate())){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)items.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_ph(ms)});}
+    else if(ev.evType==='slot'&&_slOn(ev,tmrStart)){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)items.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_dph(ms)});}
     else if(ev.evType==='repeat'&&(ev.days.includes(7)||ev.days.includes(tmrDow))){const[sh,sm2]=ev.start.split(':').map(Number);const d=new Date(tmrStart);d.setHours(sh,sm2,0,0);const ms=d.getTime();if(ms>=tmrStartMs&&ms<tmrEndMs)items.push({type:'event',name:ev.name,sub:ev.memo||'',timeMs:ms,cat:ev.cat,_phase:_ph(ms)});}
   });
   items.sort((a,b)=>a.timeMs-b.timeMs);
@@ -2380,6 +2437,7 @@ function _calEvDesc(e){
   if(e.evType==='once')return '1회';
   if(e.evType==='monthly')return '매월 '+(e.monthDays||[]).join('·')+'일';
   if(e.evType==='fixed')return '고정';
+  if(e.evType==='slot')return e.slotMode==='dates'?'날짜 지정':'매일 시간대';
   const ds=e.days||[];return ds.includes(7)?'매일':'매주 '+ds.map(d=>DAY_KR[d]).join('·');
 }
 function _calRange(c){
